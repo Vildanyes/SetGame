@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape layout (Week 11 requirement): cards on the right, controls on the left -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#2D6A4F"
+    android:padding="6dp">
+
+    <!-- Left panel: score + buttons -->
+    <LinearLayout
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingEnd="6dp">
+
+        <TextView android:id="@+id/tv_score"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="You: 0" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:layout_marginBottom="4dp"/>
+
+        <TextView android:id="@+id/tv_sets_found"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Sets: 0" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:layout_marginBottom="4dp"/>
+
+        <TextView android:id="@+id/tv_ai_score"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="AI: 0" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFD700" android:visibility="gone"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView android:id="@+id/tv_remaining"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Deck: 81" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:layout_marginBottom="8dp"/>
+
+        <Chronometer android:id="@+id/chronometer"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#CCFFFFFF" android:textSize="13sp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView android:id="@+id/tv_timer"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="⏱ 3:00" android:textColor="#CCFFFFFF" android:textSize="13sp"
+            android:visibility="gone" android:layout_marginBottom="8dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <Button android:id="@+id/btn_hint"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Hint" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+        <Button android:id="@+id/btn_deal_more"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="+3 Cards" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+        <Button android:id="@+id/btn_new_game"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="New Game" android:textSize="12sp" android:layout_marginBottom="4dp"/>
+
+        <Button android:id="@+id/btn_vs_ai"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="vs AI" android:textSize="12sp"/>
+    </LinearLayout>
+
+    <!-- Right panel: card grid -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_cards"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:padding="2dp"
+        android:clipToPadding="false"/>
+
+</LinearLayout>

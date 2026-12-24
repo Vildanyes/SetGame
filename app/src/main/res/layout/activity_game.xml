@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2D6A4F"
+    android:padding="6dp">
+
+    <!-- Top info bar: player score | sets | deck | timer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView android:id="@+id/tv_score"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="You: 0"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+
+        <TextView android:id="@+id/tv_sets_found"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Sets: 0"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF"
+            android:gravity="center"/>
+
+        <TextView android:id="@+id/tv_ai_score"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="AI: 0"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="#FFD700"
+            android:gravity="center" android:visibility="gone"/>
+
+        <TextView android:id="@+id/tv_remaining"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Deck: 81"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF"
+            android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- Timer row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingBottom="4dp">
+
+        <!-- Count-up Chronometer (untimed mode) -->
+        <Chronometer android:id="@+id/chronometer"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#CCFFFFFF" android:textSize="13sp"
+            android:visibility="visible"/>
+
+        <!-- Count-down TextView (timed mode) -->
+        <TextView android:id="@+id/tv_timer"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="⏱ 3:00"
+            android:textColor="#CCFFFFFF" android:textSize="13sp"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Card grid — RecyclerView fills remaining space -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_cards"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="2dp"
+        android:clipToPadding="false"/>
+
+    <!-- Bottom action buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="6dp">
+
+        <Button android:id="@+id/btn_hint"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Hint"
+            android:textSize="12sp" android:layout_marginEnd="2dp"/>
+
+        <Button android:id="@+id/btn_deal_more"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="+3 Cards"
+            android:textSize="12sp" android:layout_marginHorizontal="2dp"/>
+
+        <Button android:id="@+id/btn_new_game"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="New Game"
+            android:textSize="12sp" android:layout_marginHorizontal="2dp"/>
+
+        <Button android:id="@+id/btn_vs_ai"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="vs AI"
+            android:textSize="12sp" android:layout_marginStart="2dp"/>
+    </LinearLayout>
+
+</LinearLayout>
